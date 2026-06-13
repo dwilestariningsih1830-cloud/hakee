@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- وصف الموقع عند نشر الرابط -->
+    <meta name="description" content="🔥 متجر الكورسات التقنية | اختراق الجوال - دارك ويب - SDR - أمن المعلومات - CCNA | أسعار تبدأ من 10$">
+    <meta name="keywords" content="كورسات اختراق, كورس دارك ويب, كورس SDR, كورس أمن المعلومات, كورس CCNA, اختراق الجوال, هاكر, cybersecurity">
+    <meta name="author" content="Cyber Courses Store">
+    
+    <!-- Open Graph لرابط احترافي عند النشر على السوشيال ميديا -->
+    <meta property="og:title" content="🔥 متجر الكورسات التقنية | اختراق - دارك ويب - شبكات">
+    <meta property="og:description" content="📱 دورات احترافية: اختراق الجوال، الدارك ويب، SDR، أمن المعلومات، CCNA | أسعار خاصة من 10$">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    
+    <title>🔥 متجر الكورسات التقنية | Cyber Courses Store</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ملف التنسيقات -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- تأثير المصفوفة في الخلفية -->
+    <canvas id="matrix-bg"></canvas>
+    
+    <!-- شريط التنقل العلوي -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">👨‍💻</span>
+                <span class="logo-text">Cyber<span class="highlight">Store</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#courses" class="nav-link">الكورسات</a>
+                <a href="#about" class="nav-link">عن المتجر</a>
+                <a href="https://t.me/HD_D4" target="_blank" class="nav-link telegram-link">
+                    <i class="fab fa-telegram-plane"></i> تواصل معنا
+                </a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    متجر الكورسات التقنية
+                </div>
+                <h1 class="hero-title">
+                    من الصفر إلى
+                    <span class="glitch-text" data-text="الاحتراف">الاحتراف</span>
+                </h1>
+                <p class="hero-description">
+                    دورات احترافية في مجال الاختراق الأخلاقي، أمن المعلومات، الشبكات، والدارك ويب
+                    <br>بأسعار خاصة تبدأ من 10$ فقط!
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">كورسات</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">طالب</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">دعم</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> تصفح الكورسات
+                    </a>
+                    <a href="https://t.me/HD_D4" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-telegram-plane"></i> تواصل على تيليجرام
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="terminal-line">$ welcome to cyber store</p>
+                        <p class="terminal-line">$ loading courses...</p>
+                        <p class="terminal-line">$ courses found: <span class="highlight">5</span></p>
+                        <p class="terminal-line">$ prices starting from: <span class="highlight">10$</span></p>
+                        <p class="terminal-line blink">$ ready to learn? █</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الكورسات -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🚀 كورساتنا</span>
+                <h2 class="section-title">الكورسات المتوفرة</h2>
+                <p class="section-description">اختر الكورس اللي يناسبك وابدأ رحلة التعلم الآن!</p>
+            </div>
+            
+            <!-- فلتر البحث والتصنيف -->
+            <div class="courses-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن كورس...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="اختراق">اختراق</button>
+                    <button class="filter-btn" data-filter="شبكات">شبكات</button>
+                    <button class="filter-btn" data-filter="أمن">أمن المعلومات</button>
+                    <button class="filter-btn" data-filter="دارك">الدارك ويب</button>
+                </div>
+            </div>
+            
+            <!-- شبكة الكورسات -->
+            <div class="courses-grid" id="coursesGrid">
+                <!-- الكورسات راح تتحمل هنا عبر JavaScript -->
+            </div>
+            
+            <!-- رسالة في حالة عدم وجود نتائج -->
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <p>لا توجد كورسات تطابق بحثك</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم عن المتجر -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>لماذا تتعلم معنا؟</h2>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>محتوى احترافي محدث</h4>
+                                <p>كورساتنا محدثة باستمرار لمواكبة آخر التقنيات</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>دعم فني مباشر</h4>
+                                <p>فريق دعم متاح للإجابة على استفساراتك</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h4>شهادة معتمدة</h4>
+                                <p>احصل على شهادة إتمام بعد كل كورس</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <h4>أسعار تنافسية</h4>
+                                <p>أسعار خاصة تناسب الجميع تبدأ من 10$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="code-block">
+                        <pre><code>
+<span class="code-comment">// Cyber Store Promise</span>
+<span class="code-keyword">const</span> <span class="code-var">ourPromise</span> = {
+  <span class="code-prop">quality</span>: <span class="code-string">"Premium"</span>,
+  <span class="code-prop">support</span>: <span class="code-string">"24/7"</span>,
+  <span class="code-prop">updates</span>: <span class="code-keyword">true</span>,
+  <span class="code-prop">certificate</span>: <span class="code-keyword">true</span>
+};
+
+<span class="code-comment">// Join us now!</span>
+<span class="code-func">joinCyberStore</span>(ourPromise);
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>مستعد تبدأ رحلة التعلم؟</h2>
+            <p>انضم إلينا الآن واحصل على خصم خاص!</p>
+            <a href="https://t.me/HD_D4" target="_blank" class="btn btn-glow">
+                <i class="fab fa-telegram-plane"></i> تواصل معنا على تيليجرام
+            </a>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cyber Courses Store - جميع الحقوق محفوظة</p>
+            <div class="footer-links">
+                <a href="https://t.me/HD_D4" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button class="scroll-top-btn" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- ملفات الجافا سكريبت -->
+    <script src="js/script.js"></script>
+</body>
+</html>

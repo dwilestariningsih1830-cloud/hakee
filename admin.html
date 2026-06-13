@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة الكورسات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #161616;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-green: #00ff41;
+            --accent-red: #ff3333;
+            --border-color: #2a2a2a;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --transition: 0.3s ease;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        .admin-header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .admin-logo span { color: var(--accent-green); }
+        
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .back-link:hover { color: var(--accent-green); }
+        
+        .admin-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .courses-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .admin-course-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .admin-course-card:hover {
+            border-color: var(--accent-green);
+        }
+        
+        .course-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .course-info .icon {
+            font-size: 2rem;
+        }
+        
+        .course-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .course-info .category {
+            color: var(--accent-green);
+            font-size: 0.8rem;
+        }
+        
+        .course-info .price {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .btn-edit {
+            background: rgba(0, 180, 216, 0.2);
+            color: #00b4d8;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+        
+        .btn-edit:hover {
+            background: rgba(0, 180, 216, 0.3);
+        }
+        
+        .btn-delete {
+            background: rgba(255, 51, 51, 0.2);
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 51, 51, 0.3);
+        }
+        
+        .btn-delete:hover {
+            background: rgba(255, 51, 51, 0.3);
+        }
+        
+        .btn-add {
+            background: var(--accent-green);
+            color: #000;
+            padding: 12px 24px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-add:hover {
+            background: #00cc34;
+        }
+        
+        .btn-save {
+            background: var(--accent-green);
+            color: #000;
+            padding: 12px 24px;
+            font-size: 1rem;
+        }
+        
+        .btn-cancel {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+        }
+        
+        /* === المودال === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .features-input {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .feature-input-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .feature-input-row input {
+            flex: 1;
+        }
+        
+        .btn-remove-feature {
+            background: rgba(255, 51, 51, 0.2);
+            color: var(--accent-red);
+            border: none;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+        
+        .btn-add-feature {
+            background: rgba(0, 255, 65, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--border-color);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-course-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .course-info {
+                flex-direction: column;
+            }
+            
+            .modal {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-logo">⚙️ لوحة <span>التحكم</span></div>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-right"></i> العودة للمتجر</a>
+    </header>
+    
+    <div class="admin-container">
+        <div class="section-title">
+            <i class="fas fa-book"></i> إدارة الكورسات
+        </div>
+        
+        <button class="btn btn-add" onclick="openAddModal()">
+            <i class="fas fa-plus"></i> إضافة كورس جديد
+        </button>
+        
+        <div class="courses-list" id="adminCoursesList">
+            <!-- الكورسات تتحمل هنا -->
+        </div>
+    </div>
+    
+    <!-- مودال إضافة/تعديل كورس -->
+    <div class="modal-overlay" id="courseModal">
+        <div class="modal">
+            <h2 id="modalTitle">إضافة كورس جديد</h2>
+            <form id="courseForm">
+                <input type="hidden" id="courseId">
+                
+                <div class="form-group">
+                    <label>الأيقونة (إيموجي)</label>
+                    <input type="text" id="courseIcon" placeholder="📱" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>عنوان الكورس</label>
+                    <input type="text" id="courseTitle" placeholder="أدخل عنوان الكورس" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <select id="courseCategory" required>
+                        <option value="اختراق">اختراق</option>
+                        <option value="شبكات">شبكات</option>
+                        <option value="أمن">أمن المعلومات</option>
+                        <option value="دارك">الدارك ويب</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>الوصف المختصر</label>
+                    <textarea id="courseDescription" placeholder="وصف مختصر للكورس" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>المميزات</label>
+                    <div class="features-input" id="featuresContainer">
+                        <!-- مميزات ديناميكية -->
+                    </div>
+                    <button type="button" class="btn-add-feature" onclick="addFeatureInput()" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> إضافة ميزة
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label>السعر ($)</label>
+                    <input type="number" id="coursePrice" placeholder="40" min="1" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-save">
+                        <i class="fas fa-save"></i> حفظ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>
